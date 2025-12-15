@@ -1,0 +1,273 @@
+/* =========================
+   THEME VARIABLES
+========================= */
+:root {
+  --pink-main: #ec4899;
+  --pink-light: #f9a8d4;
+  --pink-soft: #fce7f3;
+  --dark: #1f2937;
+  --gray: #6b7280;
+  --white: #ffffff;
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+  color: var(--dark);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+header {
+  background: rgba(236, 72, 153, 0.4);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+}
+
+nav a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+}
+
+nav a.active::after,
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a::after {
+  content: "";
+  height: 3px;
+  width: 0;
+  background: #fff;
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  transition: 0.3s;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+.tour-title,
+.ref-title {
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(90deg, var(--pink-main), #db2777);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.divider {
+  width: 90px;
+  height: 4px;
+  background: var(--pink-main);
+  border-radius: 6px;
+  margin: 15px auto 45px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 90px 8%;
+  min-height: 85vh;
+}
+
+.hero-text {
+  max-width: 550px;
+  
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #db2777;
+}
+
+.hero-desc {
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+.profile {
+  text-align: center;
+}
+
+.profile img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid var(--pink-main);
+  box-shadow: 0 0 25px rgba(236,72,153,0.4);
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.profile-name {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.profile-role {
+  font-size: 0.95rem;
+  color: var(--gray);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 200px;       
+  object-fit: cover;   
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(236,72,153,0.25);
+  transition: 0.4s;
+}
+
+.gallery-img:hover {
+  transform: scale(1.05);
+}
+
+.blog-entry {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 45px;
+  padding: 20px;
+  background: rgba(255,255,255,0.75);
+  border-radius: 18px;
+  box-shadow: 0 12px 25px rgba(236,72,153,0.25);
+}
+
+.blog-entry.reverse {
+  flex-direction: row-reverse;
+}
+
+.blog-img {
+  width: 200px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.blog-text h3 {
+  color: var(--pink-main);
+  margin-bottom: 8px;
+}
+
+.blog-text p {
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+
+.site-footer {
+  background: var(--pink-main);
+  color: white;
+  text-align: center;
+  padding: 18px;
+  margin-top: 50px;
+}
+
+@keyframes floatSoft {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .blog-entry,
+  .blog-entry.reverse {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .blog-img {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+.certificate-section {
+  text-align: center;
+}
+
+.certificate-card {
+  max-width: 720px;
+  margin: auto;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(236, 72, 153, 0.25);
+  animation: floatSoft 6s ease-in-out infinite;
+}
+
+.certificate-img {
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  border-radius: 14px;
+  border: 4px solid #ec4899;
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+  margin-bottom: 25px;
+}
+
+.certificate-text h3 {
+  color: #ec4899;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.certificate-text p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+
